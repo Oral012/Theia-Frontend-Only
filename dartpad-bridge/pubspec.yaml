@@ -1,0 +1,11 @@
+name: dartpad_bridge
+description: JS bridge exposing package:dartpad to Eclipse Theia browser-only.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  dartpad: ^0.2.0
+  web: ^1.1.2

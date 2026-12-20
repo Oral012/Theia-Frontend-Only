@@ -1,0 +1,47 @@
+{
+  "name": "theia-browser-only-poc",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "flutter-browser-runner"
+  ],
+  "scripts": {
+    "build:ext": "npm --workspace=flutter-browser-runner run build",
+    "build:bridge": "cd dartpad-bridge && dart compile js -O2 -o ../lib/frontend/dartpad_bridge.js web/bridge.dart",
+    "build": "npm run build:ext && theia build --mode development && npm run build:bridge",
+    "build:prod": "npm run build:ext && theia build --mode production && npm run build:bridge",
+    "start": "theia start --port=3001",
+    "preview": "npx --yes serve lib/frontend -l 3001"
+  },
+  "dependencies": {
+    "@theia/console": "1.77.0",
+    "@theia/core": "1.77.0",
+    "@theia/editor": "1.77.0",
+    "@theia/filesystem": "1.77.0",
+    "@theia/getting-started": "1.77.0",
+    "@theia/keymaps": "1.77.0",
+    "@theia/markers": "1.77.0",
+    "@theia/monaco": "1.77.0",
+    "@theia/navigator": "1.77.0",
+    "@theia/output": "1.77.0",
+    "@theia/preferences": "1.77.0",
+    "@theia/workspace": "1.77.0",
+    "flutter-browser-runner": "0.1.0"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.77.0"
+  },
+  "theia": {
+    "target": "browser-only",
+    "frontend": {
+      "config": {
+        "applicationName": "Theia Browser-Only POC",
+        "preferences": {
+          "editor.lightbulb.enabled": "on",
+          "files.autoSave": "afterDelay",
+          "files.autoSaveDelay": 400
+        }
+      }
+    }
+  }
+}
